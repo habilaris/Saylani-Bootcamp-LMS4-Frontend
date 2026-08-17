@@ -64,34 +64,91 @@ export default function App() {
                   <Route element={<AppLayout />}>
                     {/* Admin Portal Routes */}
                     <Route element={<RoleRoute allowedRole="ADMIN" />}>
-                      <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                      <Route path="/admin/students" element={<AdminStudents />} />
-                      <Route path="/admin/students/:id" element={<AdminStudentDetail />} />
-                      <Route path="/admin/attendance" element={<AdminAttendance />} />
+                      <Route
+                        path="/admin/dashboard"
+                        element={<AdminDashboard />}
+                      />
+                      <Route
+                        path="/admin/students"
+                        element={<AdminStudents />}
+                      />
+                      <Route
+                        path="/admin/students/:id"
+                        element={<AdminStudentDetail />}
+                      />
+                      <Route
+                        path="/admin/attendance"
+                        element={<AdminAttendance />}
+                      />
                       <Route path="/admin/teams" element={<AdminTeams />} />
-                      <Route path="/admin/teams/:id" element={<AdminTeamDetail />} />
-                      <Route path="/admin/projects" element={<AdminProjects />} />
-                      <Route path="/admin/projects/create" element={<AdminCreateProject />} />
-                      <Route path="/admin/projects/:id" element={<AdminProjectDetail />} />
+                      <Route
+                        path="/admin/teams/:id"
+                        element={<AdminTeamDetail />}
+                      />
+                      <Route
+                        path="/admin/projects"
+                        element={<AdminProjects />}
+                      />
+                      <Route
+                        path="/admin/projects/create"
+                        element={<AdminCreateProject />}
+                      />
+                      <Route
+                        path="/admin/projects/:id"
+                        element={<AdminProjectDetail />}
+                      />
                       <Route path="/admin/tasks" element={<AdminTasks />} />
-                      <Route path="/admin/progress" element={<AdminProgress />} />
+                      <Route
+                        path="/admin/progress"
+                        element={<AdminProgress />}
+                      />
                       <Route path="/admin/reports" element={<AdminReports />} />
-                      <Route path="/admin/notifications" element={<AdminNotifications />} />
-                      <Route path="/admin/settings" element={<AdminSettings />} />
+                      <Route
+                        path="/admin/notifications"
+                        element={<AdminNotifications />}
+                      />
+                      <Route
+                        path="/admin/settings"
+                        element={<AdminSettings />}
+                      />
                     </Route>
 
                     {/* Student Portal Routes */}
                     <Route element={<RoleRoute allowedRole="STUDENT" />}>
-                      <Route path="/student/dashboard" element={<StudentDashboard />} />
-                      <Route path="/student/profile" element={<StudentProfile />} />
-                      <Route path="/student/attendance" element={<StudentAttendance />} />
+                      <Route
+                        path="/student/dashboard"
+                        element={<StudentDashboard />}
+                      />
+                      <Route
+                        path="/student/profile"
+                        element={<StudentProfile />}
+                      />
+                      <Route
+                        path="/student/attendance"
+                        element={<StudentAttendance />}
+                      />
                       <Route path="/student/team" element={<StudentTeam />} />
-                      <Route path="/student/projects" element={<StudentProjects />} />
+                      <Route
+                        path="/student/projects"
+                        element={<StudentProjects />}
+                      />
                       <Route path="/student/tasks" element={<StudentTasks />} />
-                      <Route path="/student/progress" element={<StudentProgress />} />
-                      <Route path="/student/reports" element={<StudentReports />} />
-                      <Route path="/student/notifications" element={<StudentNotifications />} />
-                      <Route path="/student/settings" element={<StudentSettings />} />
+                      <Route
+                        path="/student/progress"
+                        element={<StudentProgress />}
+                      />
+                      <Route
+                        path="/student/reports"
+                        element={<StudentReports />}
+                      />
+                      <Route
+                        path="/student/notifications"
+                        element={<StudentNotifications />}
+                      />
+                      <Route
+                        path="/student/settings"
+                        element={<StudentSettings />}
+                      />
                     </Route>
                   </Route>
                 </Route>

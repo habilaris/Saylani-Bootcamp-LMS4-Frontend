@@ -31,7 +31,18 @@ import StatCard from "../../components/common/StatCard";
 import StatusChip from "../../components/common/StatusChip";
 import { dashboardApi } from "../../services/dashboardApi";
 import { useToast } from "../../context/ToastContext";
-import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip, Legend, BarChart, Bar, XAxis, YAxis } from "recharts";
+import {
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  Tooltip,
+  Legend,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+} from "recharts";
 
 const CHART_COLORS = ["#16a34a", "#dc2626", "#d97706", "#0284c7"];
 
@@ -51,7 +62,8 @@ export default function AdminDashboard() {
           setData(res.data);
         }
       } catch (err) {
-        if (isMounted) showToast(err?.message || "Failed to load dashboard data", "error");
+        if (isMounted)
+          showToast(err?.message || "Failed to load dashboard data", "error");
       } finally {
         if (isMounted) setLoading(false);
       }
@@ -174,8 +186,15 @@ export default function AdminDashboard() {
       {/* Charts Section */}
       <Grid container spacing={3} sx={{ mb: 3 }}>
         <Grid size={{ xs: 12, md: 6 }}>
-          <Card sx={{ p: 3, height: 360, display: "flex", flexDirection: "column" }}>
-            <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 2 }}>
+          <Card
+            sx={{ p: 3, height: 360, display: "flex", flexDirection: "column" }}
+          >
+            <Stack
+              direction="row"
+              alignItems="center"
+              spacing={1}
+              sx={{ mb: 2 }}
+            >
               <AssessmentOutlinedIcon color="primary" fontSize="small" />
               <Typography variant="h6" sx={{ fontWeight: 700 }}>
                 Today's Attendance Breakdown
@@ -197,11 +216,20 @@ export default function AdminDashboard() {
                   p: 3,
                 }}
               >
-                <Typography variant="body2" color="text.secondary" fontWeight={600}>
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  fontWeight={600}
+                >
                   No attendance records logged for today yet.
                 </Typography>
-                <Typography variant="caption" color="text.disabled" sx={{ mt: 0.5 }}>
-                  Mark attendance in the Attendance module to view live breakdown.
+                <Typography
+                  variant="caption"
+                  color="text.disabled"
+                  sx={{ mt: 0.5 }}
+                >
+                  Mark attendance in the Attendance module to view live
+                  breakdown.
                 </Typography>
               </Box>
             ) : (
@@ -218,7 +246,10 @@ export default function AdminDashboard() {
                       dataKey="value"
                     >
                       {pieData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
+                        <Cell
+                          key={`cell-${index}`}
+                          fill={CHART_COLORS[index % CHART_COLORS.length]}
+                        />
                       ))}
                     </Pie>
                     <Tooltip />
@@ -231,8 +262,15 @@ export default function AdminDashboard() {
         </Grid>
 
         <Grid size={{ xs: 12, md: 6 }}>
-          <Card sx={{ p: 3, height: 360, display: "flex", flexDirection: "column" }}>
-            <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 2 }}>
+          <Card
+            sx={{ p: 3, height: 360, display: "flex", flexDirection: "column" }}
+          >
+            <Stack
+              direction="row"
+              alignItems="center"
+              spacing={1}
+              sx={{ mb: 2 }}
+            >
               <BarChartOutlinedIcon color="secondary" fontSize="small" />
               <Typography variant="h6" sx={{ fontWeight: 700 }}>
                 Task Status Distribution
@@ -246,7 +284,11 @@ export default function AdminDashboard() {
                 <ResponsiveContainer width="100%" height={260}>
                   <BarChart data={barData}>
                     <XAxis dataKey="name" stroke="#64748b" fontSize={11} />
-                    <YAxis stroke="#64748b" fontSize={11} allowDecimals={false} />
+                    <YAxis
+                      stroke="#64748b"
+                      fontSize={11}
+                      allowDecimals={false}
+                    />
                     <Tooltip />
                     <Bar dataKey="count" fill="#1e40af" radius={[6, 6, 0, 0]} />
                   </BarChart>
@@ -262,7 +304,12 @@ export default function AdminDashboard() {
         <Grid size={{ xs: 12, md: 7 }}>
           <Card sx={{ height: "100%" }}>
             <CardContent sx={{ p: 3 }}>
-              <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems="center"
+                sx={{ mb: 2 }}
+              >
                 <Typography variant="h6" sx={{ fontWeight: 700 }}>
                   Tasks Due Today
                 </Typography>
@@ -277,11 +324,19 @@ export default function AdminDashboard() {
               {loading ? (
                 <Skeleton variant="rounded" height={180} />
               ) : dueTodayTasks.length === 0 ? (
-                <Typography variant="body2" color="text.secondary" sx={{ py: 4, textAlign: "center" }}>
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ py: 4, textAlign: "center" }}
+                >
                   No pending tasks due today. All caught up!
                 </Typography>
               ) : (
-                <TableContainer component={Paper} elevation={0} sx={{ border: "1px solid", borderColor: "divider" }}>
+                <TableContainer
+                  component={Paper}
+                  elevation={0}
+                  sx={{ border: "1px solid", borderColor: "divider" }}
+                >
                   <Table size="small">
                     <TableHead sx={{ bgcolor: "grey.50" }}>
                       <TableRow>
@@ -293,8 +348,12 @@ export default function AdminDashboard() {
                     <TableBody>
                       {dueTodayTasks.map((t) => (
                         <TableRow key={t._id || t.id} hover>
-                          <TableCell sx={{ fontWeight: 600 }}>{t.title}</TableCell>
-                          <TableCell>{t.project?.name || t.projectId?.name || "N/A"}</TableCell>
+                          <TableCell sx={{ fontWeight: 600 }}>
+                            {t.title}
+                          </TableCell>
+                          <TableCell>
+                            {t.project?.name || t.projectId?.name || "N/A"}
+                          </TableCell>
                           <TableCell>
                             <StatusChip status={t.status} />
                           </TableCell>
@@ -311,7 +370,12 @@ export default function AdminDashboard() {
         <Grid size={{ xs: 12, md: 5 }}>
           <Card sx={{ height: "100%" }}>
             <CardContent sx={{ p: 3 }}>
-              <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems="center"
+                sx={{ mb: 2 }}
+              >
                 <Typography variant="h6" sx={{ fontWeight: 700 }}>
                   Recent Students
                 </Typography>
@@ -326,11 +390,19 @@ export default function AdminDashboard() {
               {loading ? (
                 <Skeleton variant="rounded" height={180} />
               ) : recentStudents.length === 0 ? (
-                <Typography variant="body2" color="text.secondary" sx={{ py: 4, textAlign: "center" }}>
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ py: 4, textAlign: "center" }}
+                >
                   No recent student activity registered.
                 </Typography>
               ) : (
-                <TableContainer component={Paper} elevation={0} sx={{ border: "1px solid", borderColor: "divider" }}>
+                <TableContainer
+                  component={Paper}
+                  elevation={0}
+                  sx={{ border: "1px solid", borderColor: "divider" }}
+                >
                   <Table size="small">
                     <TableHead sx={{ bgcolor: "grey.50" }}>
                       <TableRow>
@@ -343,10 +415,14 @@ export default function AdminDashboard() {
                         <TableRow
                           key={s._id || s.id}
                           hover
-                          onClick={() => navigate(`/admin/students/${s._id || s.id}`)}
+                          onClick={() =>
+                            navigate(`/admin/students/${s._id || s.id}`)
+                          }
                           sx={{ cursor: "pointer" }}
                         >
-                          <TableCell sx={{ fontWeight: 600 }}>{s.name || s.user?.name}</TableCell>
+                          <TableCell sx={{ fontWeight: 600 }}>
+                            {s.name || s.user?.name}
+                          </TableCell>
                           <TableCell>{s.rollNumber || "N/A"}</TableCell>
                         </TableRow>
                       ))}

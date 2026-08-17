@@ -3,7 +3,12 @@ import { Box, Stack, Typography, Breadcrumbs, Link } from "@mui/material";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import { Link as RouterLink } from "react-router-dom";
 
-export default function PageHeader({ title, description, breadcrumbs = [], actions }) {
+export default function PageHeader({
+  title,
+  description,
+  breadcrumbs = [],
+  actions,
+}) {
   return (
     <Box sx={{ mb: 3 }}>
       {breadcrumbs.length > 0 && (
@@ -15,7 +20,12 @@ export default function PageHeader({ title, description, breadcrumbs = [], actio
           {breadcrumbs.map((b, idx) => {
             const isLast = idx === breadcrumbs.length - 1;
             return isLast ? (
-              <Typography key={idx} color="text.primary" variant="caption" sx={{ fontWeight: 600 }}>
+              <Typography
+                key={idx}
+                color="text.primary"
+                variant="caption"
+                sx={{ fontWeight: 600 }}
+              >
                 {b.label}
               </Typography>
             ) : (
@@ -44,12 +54,19 @@ export default function PageHeader({ title, description, breadcrumbs = [], actio
           <Typography
             component="h1"
             variant="h4"
-            sx={{ fontWeight: 700, color: "text.primary", letterSpacing: "-0.01em" }}
+            sx={{
+              fontWeight: 700,
+              color: "text.primary",
+              letterSpacing: "-0.01em",
+            }}
           >
             {title}
           </Typography>
           {description && (
-            <Typography variant="body2" sx={{ color: "text.secondary", mt: 0.5 }}>
+            <Typography
+              variant="body2"
+              sx={{ color: "text.secondary", mt: 0.5 }}
+            >
               {description}
             </Typography>
           )}
