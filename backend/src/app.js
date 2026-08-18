@@ -20,8 +20,15 @@ import errorMiddleware from "./middlewares/error.middleware.js";
 
 const app = express();
 
+const corsOptions = {
+  origin: "https://saylani-bootcamp-lms-4-frontend.vercel.app",
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true, // Allow cookies or Authorization headers
+};
+
 app.use(logRequest);
-app.use(cors());
+app.use(cors(corsOptions));
 app.use(helmet());
 app.use(compression());
 app.use(morgan("dev"));
@@ -41,7 +48,9 @@ app.use("/api/v1/notifications", notificationRoutes);
 app.use("/api/v1/settings", settingsRoutes);
 
 app.get("/", (req, res) => {
-  res.status(200).json({ success: true, message: "Bootcamp LMS API is running" });
+  res
+    .status(200)
+    .json({ success: true, message: "Bootcamp LMS API is running" });
 });
 
 app.use(notFound);
