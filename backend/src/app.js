@@ -24,12 +24,20 @@ const corsOptions = {
   origin: "https://saylani-bootcamp-lms-4-frontend.vercel.app",
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
-  credentials: true, // Allow cookies or Authorization headers
+  credentials: true,
 };
 
-app.use(logRequest);
+// 1. Enable CORS for all routes (automatically handles preflight OPTIONS requests)
 app.use(cors(corsOptions));
-app.use(helmet());
+
+// 2. Configure Helmet for Cross-Origin Resource Sharing
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  }),
+);
+
+app.use(logRequest);
 app.use(compression());
 app.use(morgan("dev"));
 app.use(cookieParser());
